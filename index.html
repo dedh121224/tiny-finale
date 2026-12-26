@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny Finale — Tactile Mixed Reality Pyro Sandbox</title>
+  <meta name="description" content="Arrange shells, wire physical fuses, and ignite custom Mixed Reality firework shows from a waist-height miniature workbench—or right on your living room table." />
+  <meta property="og:title" content="Tiny Finale" />
+  <meta property="og:description" content="A tactile Mixed Reality fireworks sandbox for Meta Quest 3 &amp; 3S. Wire physical fuses, light them with a handheld torch, and watch your show erupt beyond your walls." />
+  <meta property="og:type" content="website" />
+  <style>
+    :root {
+      --bg-top: #05070f;
+      --bg-bottom: #0b1124;
+      --card: rgba(255, 255, 255, 0.045);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #f6c16b;
+      --accent-ember: #ff8c42;
+      --accent-soft: rgba(246, 193, 107, 0.16);
+      --max-w: 1020px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 14%, rgba(255, 140, 66, 0.14), transparent 34%),
+        radial-gradient(circle at 82% 20%, rgba(114, 155, 255, 0.14), transparent 38%),
+        radial-gradient(1.2px 1.2px at 12% 28%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1px 1px at 34% 12%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.5px 1.5px at 67% 18%, rgba(255,244,214,0.7), transparent),
+        radial-gradient(1px 1px at 88% 36%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(1.2px 1.2px at 52% 8%, rgba(255,255,255,0.55), transparent),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      background-attachment: fixed;
+      line-height: 1.68;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(5, 7, 15, 0.72);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff4d6 0%, var(--accent-ember) 60%, transparent 100%);
+      box-shadow: 0 0 12px var(--accent-ember);
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .lang-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 88px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(246, 193, 107, 0.3);
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+      background: linear-gradient(180deg, #ffffff 25%, #d6dff7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.12rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #11131a;
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+    }
+
+    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.28); }
+
+    /* Sections */
+    section { padding: 48px 0; }
+
+    .section-title {
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 660px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .card p {
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    /* Fuse Pills */
+    .fuse-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .fuse-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .fuse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Support */
+    .support-box {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .support-box p {
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 0.95rem;
+    }
+
+    .support-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .nav-links .hide-sm { display: none; }
+      .hero { padding: 64px 0 44px; }
+      .support-box { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Tiny Finale</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="hide-sm" href="#features" data-i18n="navFeatures">Highlights</a>
+        <a class="hide-sm" href="#support" data-i18n="navSupport">Support</a>
+        <a class="hide-sm" href="privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <button id="langToggle" class="lang-btn" type="button" aria-label="Switch language">繁體中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge" data-i18n="badge">Tactile MR Pyro Sandbox · Meta Quest 3 / 3S</span>
+      <h1 data-i18n="heroTitle">Wire it by hand.<br />Light up the open sky.</h1>
+      <p data-i18n="heroDesc">
+        Turn your living room into a hands-on fireworks workshop. Arrange shells on an ergonomic miniature workbench, connect physical timed fuses, and spark your show with a handheld torch as real walls open to the sky.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#features" data-i18n="ctaExplore">Explore Highlights</a>
+        <a class="btn btn-secondary" href="#support" data-i18n="ctaSupport">Support &amp; Privacy</a>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title" data-i18n="featuresTitle">Built for Hands-On Play</h2>
+      <p class="section-sub" data-i18n="featuresSub">
+        No cluttered menus or neck-straining angles—just tactile props, real-room blending, and effortless comfort whether you're seated or standing.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <h3 data-i18n="f1Title">Miniature Workbench &amp; 3 Sky Layers</h3>
+          <p data-i18n="f1Desc">Snap the waist-height workbench to your real table or float it comfortably in front of you. Slide between Near, Mid, and Far launch layers while watching bursts unfold across your open walls at a natural viewing angle.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f2Title">Physical Torch &amp; 4 Timed Fuses</h3>
+          <p data-i18n="f2Desc">Grab 0.5s, 1s, 2s, or 4s fuses directly from the workbench, chain them through Relay Nodes and cross-layer Sync Detonators, and ignite any point live with a handheld torch—with automatic reset after the finale.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f3Title">5×5 Cabinet &amp; Real-Room Placement</h3>
+          <p data-i18n="f3Desc">Pick Low, Mid, or High-altitude shells from a movable 5×5 cabinet. Drop them onto the miniature board—or stand full-size tubes right on your real floor or table with gentle close-range sparks and automatic roof-opening launch.</p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="f4Title">Day, Dusk &amp; Auto-Night Sky</h3>
+          <p data-i18n="f4Desc">Design your layout in daylight, golden dusk, or deep night—or let the sky smoothly dim into night the moment your fuse catches, framing 24 firework styles against a clean stylized horizon.</p>
+        </article>
+      </div>
+
+      <div class="fuse-strip" aria-label="Physical fuse speeds">
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#ff5c5c;"></span><span data-i18n="fuseRed">Red Fuse · 0.5s Rapid Salvo</span></span>
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#ffae42;"></span><span data-i18n="fuseAmber">Amber Fuse · 1.0s Rhythmic Beat</span></span>
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#4cd97b;"></span><span data-i18n="fuseGreen">Green Fuse · 2.0s Paced Build</span></span>
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#5aa9ff;"></span><span data-i18n="fuseBlue">Blue Fuse · 4.0s Long Transition</span></span>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="support-box">
+        <div>
+          <h2 class="section-title" data-i18n="supportTitle">Support &amp; Privacy</h2>
+          <p data-i18n="supportDesc">
+            Have questions, feedback, or want to see how your room geometry and saved layouts stay strictly on-device? Contact us anytime or review our privacy policy.
+          </p>
+        </div>
+        <div class="support-links">
+          <a class="btn btn-primary" href="mailto:dedh121224@gmail.com?subject=Tiny%20Finale%20Support" data-i18n="btnEmail">Contact Support</a>
+          <a class="btn btn-secondary" href="privacy.html" data-i18n="btnPrivacy">Privacy Policy</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Tiny Finale &middot; deh1224</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="footerPrivacy">Privacy Policy</a>
+        <a href="#support" data-i18n="footerSupport">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const copy = {
+      en: {
+        toggle: "繁體中文",
+        navFeatures: "Highlights",
+        navSupport: "Support",
+        navPrivacy: "Privacy",
+        badge: "Tactile MR Pyro Sandbox · Meta Quest 3 / 3S",
+        heroTitle: "Wire it by hand.<br />Light up the open sky.",
+        heroDesc: "Turn your living room into a hands-on fireworks workshop. Arrange shells on an ergonomic miniature workbench, connect physical timed fuses, and spark your show with a handheld torch as real walls open to the sky.",
+        ctaExplore: "Explore Highlights",
+        ctaSupport: "Support & Privacy",
+        featuresTitle: "Built for Hands-On Play",
+        featuresSub: "No cluttered menus or neck-straining angles—just tactile props, real-room blending, and effortless comfort whether you're seated or standing.",
+        f1Title: "Miniature Workbench & 3 Sky Layers",
+        f1Desc: "Snap the waist-height workbench to your real table or float it comfortably in front of you. Slide between Near, Mid, and Far launch layers while watching bursts unfold across your open walls at a natural viewing angle.",
+        f2Title: "Physical Torch & 4 Timed Fuses",
+        f2Desc: "Grab 0.5s, 1s, 2s, or 4s fuses directly from the workbench, chain them through Relay Nodes and cross-layer Sync Detonators, and ignite any point live with a handheld torch—with automatic reset after the finale.",
+        f3Title: "5×5 Cabinet & Real-Room Placement",
+        f3Desc: "Pick Low, Mid, or High-altitude shells from a movable 5×5 cabinet. Drop them onto the miniature board—or stand full-size tubes right on your real floor or table with gentle close-range sparks and automatic roof-opening launch.",
+        f4Title: "Day, Dusk & Auto-Night Sky",
+        f4Desc: "Design your layout in daylight, golden dusk, or deep night—or let the sky smoothly dim into night the moment your fuse catches, framing 24 firework styles against a clean stylized horizon.",
+        fuseRed: "Red Fuse · 0.5s Rapid Salvo",
+        fuseAmber: "Amber Fuse · 1.0s Rhythmic Beat",
+        fuseGreen: "Green Fuse · 2.0s Paced Build",
+        fuseBlue: "Blue Fuse · 4.0s Long Transition",
+        supportTitle: "Support & Privacy",
+        supportDesc: "Have questions, feedback, or want to see how your room geometry and saved layouts stay strictly on-device? Contact us anytime or review our privacy policy.",
+        btnEmail: "Contact Support",
+        btnPrivacy: "Privacy Policy",
+        footerPrivacy: "Privacy Policy",
+        footerSupport: "Support"
+      },
+      zh: {
+        toggle: "English",
+        navFeatures: "核心亮點",
+        navSupport: "支援與聯絡",
+        navPrivacy: "隱私權政策",
+        badge: "手感 DIY 混合實境煙火沙盒 · Meta Quest 3 / 3S",
+        heroTitle: "親手排陣拉線，<br />點亮整片開窗夜空。",
+        heroDesc: "把客廳變成專屬手感煙火工坊。在符合人體工學的腰際微縮工作檯上擺放煙火、牽起四色實體引線，拿起火把親自點火，看牆外天空即時綻放你的專屬煙火秀。",
+        ctaExplore: "探索亮點",
+        ctaSupport: "支援與隱私",
+        featuresTitle: "專為手感而生的 MR 玩具箱",
+        featuresSub: "告別繁瑣抽象按鈕與抬頭彎腰疲勞——無論坐姿或站姿，都能以最直覺的實體道具編排整場煙火大秀。",
+        f1Title: "微縮工作檯 × 近中遠三層沙盤",
+        f1Desc: "工作檯可精準貼齊真實桌面或於胸腹前輕鬆操作，前後拖曳即可切換近、中、遠三層距離沙盤，低頭排陣、抬眼即在舒適仰角直擊牆外高空綻放。",
+        f2Title: "實體火把 × 4 條獨立定時引線",
+        f2Desc: "直接抓握 0.5s、1s、2s、4s 四種貼盤導火索連續串接，搭配中繼點與跨層同步引爆裝置，隨時持火把補點引燃，施放結束自動復位待命。",
+        f3Title: "5×5 平面煙火櫃 × 客廳實景直放",
+        f3Desc: "可自由移動轉向的 5×5 煙火櫃分頁收納低、中、高空花型；除了放入微縮沙盤，也能直接擺在真實客廳桌面或地板現場點燃，升空自動開啟天窗。",
+        f4Title: "日／昏／夜切換與點火自動入夜",
+        f4Desc: "自由切換白天、黃昏與純黑夜空，或開啟點火平滑入夜模式，在純淨多層次遠景天際線上呈現 24 款精緻煙火花型。",
+        fuseRed: "紅線 · 0.5 秒極速齊射",
+        fuseAmber: "橘線 · 1.0 秒節奏連拍",
+        fuseGreen: "綠線 · 2.0 秒中速鋪陳",
+        fuseBlue: "藍線 · 4.0 秒長延遲轉場",
+        supportTitle: "支援與隱私權",
+        supportDesc: "有任何問題、使用回饋，或想了解房間空間幾何與存檔如何僅於本機處理？歡迎隨時來信或查閱隱私權政策。",
+        btnEmail: "聯繫支援",
+        btnPrivacy: "隱私權政策",
+        footerPrivacy: "隱私權政策",
+        footerSupport: "支援與聯絡"
+      }
+    };
+
+    let currentLang = "en";
+    const btn = document.getElementById("langToggle");
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+      btn.textContent = copy[lang].toggle;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "heroTitle") {
+          el.innerHTML = copy[lang][key];
+        } else if (copy[lang][key]) {
+          el.textContent = copy[lang][key];
+        }
+      });
+    }
+
+    btn.addEventListener("click", () => applyLang(currentLang === "en" ? "zh" : "en"));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
