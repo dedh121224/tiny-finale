@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tiny Finale — Tactile Mixed Reality Pyro Sandbox</title>
-  <meta name="description" content="Arrange shells, wire physical fuses, and ignite custom Mixed Reality firework shows from a waist-height miniature workbench—or right on your living room table." />
+  <meta name="description"
+    content="Arrange 26 firework shells across dual 3x5 cabinets, stack 0.1s salvos, wire bidirectional fuses, and watch your show from your open-sky living room or a 360° VR viewing terrace." />
   <meta property="og:title" content="Tiny Finale" />
-  <meta property="og:description" content="A tactile Mixed Reality fireworks sandbox for Meta Quest 3 &amp; 3S. Wire physical fuses, light them with a handheld torch, and watch your show erupt beyond your walls." />
+  <meta property="og:description"
+    content="A tactile Mixed Reality fireworks sandbox for Meta Quest 3 &amp; 3S. Wire physical fuses, light them with a handheld torch, and watch your show erupt beyond your walls—or step onto the 360° VR terrace." />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -22,8 +25,15 @@
       --max-w: 1020px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
@@ -31,18 +41,21 @@
       background:
         radial-gradient(circle at 18% 14%, rgba(255, 140, 66, 0.14), transparent 34%),
         radial-gradient(circle at 82% 20%, rgba(114, 155, 255, 0.14), transparent 38%),
-        radial-gradient(1.2px 1.2px at 12% 28%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1px 1px at 34% 12%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1.5px 1.5px at 67% 18%, rgba(255,244,214,0.7), transparent),
-        radial-gradient(1px 1px at 88% 36%, rgba(255,255,255,0.45), transparent),
-        radial-gradient(1.2px 1.2px at 52% 8%, rgba(255,255,255,0.55), transparent),
+        radial-gradient(1.2px 1.2px at 12% 28%, rgba(255, 255, 255, 0.65), transparent),
+        radial-gradient(1px 1px at 34% 12%, rgba(255, 255, 255, 0.5), transparent),
+        radial-gradient(1.5px 1.5px at 67% 18%, rgba(255, 244, 214, 0.7), transparent),
+        radial-gradient(1px 1px at 88% 36%, rgba(255, 255, 255, 0.45), transparent),
+        radial-gradient(1.2px 1.2px at 52% 8%, rgba(255, 255, 255, 0.55), transparent),
         linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
       background-attachment: fixed;
       line-height: 1.68;
       min-height: 100vh;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     .container {
       width: 100%;
@@ -96,7 +109,9 @@
       color: var(--muted);
     }
 
-    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover {
+      color: var(--text);
+    }
 
     .lang-btn {
       background: var(--card);
@@ -167,7 +182,9 @@
       transition: transform 0.15s, border-color 0.2s, background 0.2s;
     }
 
-    .btn:hover { transform: translateY(-1px); }
+    .btn:hover {
+      transform: translateY(-1px);
+    }
 
     .btn-primary {
       background: var(--accent);
@@ -180,10 +197,14 @@
       border: 1px solid var(--card-border);
     }
 
-    .btn-secondary:hover { border-color: rgba(255, 255, 255, 0.28); }
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+    }
 
     /* Sections */
-    section { padding: 48px 0; }
+    section {
+      padding: 48px 0;
+    }
 
     .section-title {
       font-size: clamp(1.4rem, 3vw, 1.85rem);
@@ -193,7 +214,7 @@
     .section-sub {
       color: var(--muted);
       margin-bottom: 28px;
-      max-width: 660px;
+      max-width: 680px;
     }
 
     .grid {
@@ -246,6 +267,25 @@
       border-radius: 50%;
     }
 
+    /* Meta Pills */
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
     /* Support */
     .support-box {
       background: var(--card);
@@ -293,15 +333,26 @@
       gap: 18px;
     }
 
-    .footer-links a:hover { color: var(--text); }
+    .footer-links a:hover {
+      color: var(--text);
+    }
 
     @media (max-width: 640px) {
-      .nav-links .hide-sm { display: none; }
-      .hero { padding: 64px 0 44px; }
-      .support-box { padding: 22px; }
+      .nav-links .hide-sm {
+        display: none;
+      }
+
+      .hero {
+        padding: 64px 0 44px;
+      }
+
+      .support-box {
+        padding: 22px;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
     <div class="container nav">
@@ -323,7 +374,9 @@
       <span class="badge" data-i18n="badge">Tactile MR Pyro Sandbox · Meta Quest 3 / 3S</span>
       <h1 data-i18n="heroTitle">Wire it by hand.<br />Light up the open sky.</h1>
       <p data-i18n="heroDesc">
-        Turn your living room into a hands-on fireworks workshop. Arrange shells on an ergonomic miniature workbench, connect physical timed fuses, and spark your show with a handheld torch as real walls open to the sky.
+        Turn your living room into a hands-on fireworks workshop. Arrange 26 shell styles on an ergonomic miniature
+        workbench, wire bidirectional timed fuses, and spark your show with a handheld torch—or step straight onto a
+        360° VR viewing terrace.
       </p>
       <div class="actions">
         <a class="btn btn-primary" href="#features" data-i18n="ctaExplore">Explore Highlights</a>
@@ -334,32 +387,52 @@
     <section id="features">
       <h2 class="section-title" data-i18n="featuresTitle">Built for Hands-On Play</h2>
       <p class="section-sub" data-i18n="featuresSub">
-        No cluttered menus or neck-straining angles—just tactile props, real-room blending, and effortless comfort whether you're seated or standing.
+        Hand-tracking-first with full Touch Plus controller support and real-time hand occlusion—crafted for effortless
+        seated or standing comfort.
       </p>
       <div class="grid">
         <article class="card">
           <h3 data-i18n="f1Title">Miniature Workbench &amp; 3 Sky Layers</h3>
-          <p data-i18n="f1Desc">Snap the waist-height workbench to your real table or float it comfortably in front of you. Slide between Near, Mid, and Far launch layers while watching bursts unfold across your open walls at a natural viewing angle.</p>
+          <p data-i18n="f1Desc">Snap the waist-height walnut or navy workbench to your real table or float it in front
+            of you. Switch between Near, Mid, and Far launch boards, shrink shells right onto your fingertips, and stack
+            up to 8 shells per slot for 0.1s staggered salvos.</p>
         </article>
         <article class="card">
-          <h3 data-i18n="f2Title">Physical Torch &amp; 4 Timed Fuses</h3>
-          <p data-i18n="f2Desc">Grab 0.5s, 1s, 2s, or 4s fuses directly from the workbench, chain them through Relay Nodes and cross-layer Sync Detonators, and ignite any point live with a handheld torch—with automatic reset after the finale.</p>
+          <h3 data-i18n="f2Title">4 Torch Styles &amp; Bidirectional Fuses</h3>
+          <p data-i18n="f2Desc">Pull 0.5s, 1s, 2s, or 4s tabletop fuses to chain shells, Relay Nodes, and cross-layer
+            Sync Detonators—or grab any placed fuse to toss and discard. Light shows live with 4 switchable torches and
+            automatic board reset.</p>
         </article>
         <article class="card">
-          <h3 data-i18n="f3Title">5×5 Cabinet &amp; Real-Room Placement</h3>
-          <p data-i18n="f3Desc">Pick Low, Mid, or High-altitude shells from a movable 5×5 cabinet. Drop them onto the miniature board—or stand full-size tubes right on your real floor or table with gentle close-range sparks and automatic roof-opening launch.</p>
+          <h3 data-i18n="f3Title">Dual 3×5 Cabinets &amp; Real-Room Launch</h3>
+          <p data-i18n="f3Desc">Flanked by left and right gravity-feed 3×5 cabinets holding 26 unique single-shot shells
+            across Low, Mid, and High altitudes. Drop miniatures on the board, or place full-size tubes right on your
+            real floor or table with gentle close-range sparks.</p>
         </article>
         <article class="card">
-          <h3 data-i18n="f4Title">Day, Dusk &amp; Auto-Night Sky</h3>
-          <p data-i18n="f4Desc">Design your layout in daylight, golden dusk, or deep night—or let the sky smoothly dim into night the moment your fuse catches, framing 24 firework styles against a clean stylized horizon.</p>
+          <h3 data-i18n="f4Title">Open-Sky MR &amp; 360° VR Terrace</h3>
+          <p data-i18n="f4Desc">Open your ceiling plus your front wall, 3 walls, or all walls to a pure-black night sky
+            with 5 starfield presets and 4 mountain horizons—or press VR on the slope to step onto a four-sided timber
+            waterfront terrace and return with any click.</p>
         </article>
       </div>
 
       <div class="fuse-strip" aria-label="Physical fuse speeds">
-        <span class="fuse-pill"><span class="fuse-dot" style="background:#ff5c5c;"></span><span data-i18n="fuseRed">Red Fuse · 0.5s Rapid Salvo</span></span>
-        <span class="fuse-pill"><span class="fuse-dot" style="background:#ffae42;"></span><span data-i18n="fuseAmber">Amber Fuse · 1.0s Rhythmic Beat</span></span>
-        <span class="fuse-pill"><span class="fuse-dot" style="background:#4cd97b;"></span><span data-i18n="fuseGreen">Green Fuse · 2.0s Paced Build</span></span>
-        <span class="fuse-pill"><span class="fuse-dot" style="background:#5aa9ff;"></span><span data-i18n="fuseBlue">Blue Fuse · 4.0s Long Transition</span></span>
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#ff5c5c;"></span><span data-i18n="fuseRed">Red
+            Fuse · 0.5s Rapid Salvo</span></span>
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#ffae42;"></span><span
+            data-i18n="fuseAmber">Amber Fuse · 1.0s Rhythmic Beat</span></span>
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#4cd97b;"></span><span
+            data-i18n="fuseGreen">Green Fuse · 2.0s Paced Build</span></span>
+        <span class="fuse-pill"><span class="fuse-dot" style="background:#5aa9ff;"></span><span
+            data-i18n="fuseBlue">Blue Fuse · 4.0s Long Transition</span></span>
+      </div>
+
+      <div class="meta-strip" aria-label="Additional features">
+        <span class="meta-pill" data-i18n="metaHands">Hand Tracking + Controllers</span>
+        <span class="meta-pill" data-i18n="metaThemes">Walnut &amp; Frost Navy Themes</span>
+        <span class="meta-pill" data-i18n="metaLangs">8 Built-In Languages</span>
+        <span class="meta-pill" data-i18n="metaHide">Hide Workbench on Ignite</span>
       </div>
     </section>
 
@@ -368,11 +441,13 @@
         <div>
           <h2 class="section-title" data-i18n="supportTitle">Support &amp; Privacy</h2>
           <p data-i18n="supportDesc">
-            Have questions, feedback, or want to see how your room geometry and saved layouts stay strictly on-device? Contact us anytime or review our privacy policy.
+            Have questions, feedback, or want to see how your room geometry and saved layouts stay strictly on-device?
+            Contact us anytime or review our privacy policy.
           </p>
         </div>
         <div class="support-links">
-          <a class="btn btn-primary" href="mailto:dedh121224@gmail.com?subject=Tiny%20Finale%20Support" data-i18n="btnEmail">Contact Support</a>
+          <a class="btn btn-primary" href="mailto:dedh121224@gmail.com?subject=Tiny%20Finale%20Support"
+            data-i18n="btnEmail">Contact Support</a>
           <a class="btn btn-secondary" href="privacy.html" data-i18n="btnPrivacy">Privacy Policy</a>
         </div>
       </div>
@@ -398,23 +473,27 @@
         navPrivacy: "Privacy",
         badge: "Tactile MR Pyro Sandbox · Meta Quest 3 / 3S",
         heroTitle: "Wire it by hand.<br />Light up the open sky.",
-        heroDesc: "Turn your living room into a hands-on fireworks workshop. Arrange shells on an ergonomic miniature workbench, connect physical timed fuses, and spark your show with a handheld torch as real walls open to the sky.",
+        heroDesc: "Turn your living room into a hands-on fireworks workshop. Arrange 26 shell styles on an ergonomic miniature workbench, wire bidirectional timed fuses, and spark your show with a handheld torch—or step straight onto a 360° VR viewing terrace.",
         ctaExplore: "Explore Highlights",
         ctaSupport: "Support & Privacy",
         featuresTitle: "Built for Hands-On Play",
-        featuresSub: "No cluttered menus or neck-straining angles—just tactile props, real-room blending, and effortless comfort whether you're seated or standing.",
+        featuresSub: "Hand-tracking-first with full Touch Plus controller support and real-time hand occlusion—crafted for effortless seated or standing comfort.",
         f1Title: "Miniature Workbench & 3 Sky Layers",
-        f1Desc: "Snap the waist-height workbench to your real table or float it comfortably in front of you. Slide between Near, Mid, and Far launch layers while watching bursts unfold across your open walls at a natural viewing angle.",
-        f2Title: "Physical Torch & 4 Timed Fuses",
-        f2Desc: "Grab 0.5s, 1s, 2s, or 4s fuses directly from the workbench, chain them through Relay Nodes and cross-layer Sync Detonators, and ignite any point live with a handheld torch—with automatic reset after the finale.",
-        f3Title: "5×5 Cabinet & Real-Room Placement",
-        f3Desc: "Pick Low, Mid, or High-altitude shells from a movable 5×5 cabinet. Drop them onto the miniature board—or stand full-size tubes right on your real floor or table with gentle close-range sparks and automatic roof-opening launch.",
-        f4Title: "Day, Dusk & Auto-Night Sky",
-        f4Desc: "Design your layout in daylight, golden dusk, or deep night—or let the sky smoothly dim into night the moment your fuse catches, framing 24 firework styles against a clean stylized horizon.",
+        f1Desc: "Snap the waist-height walnut or navy workbench to your real table or float it in front of you. Switch between Near, Mid, and Far launch boards, shrink shells right onto your fingertips, and stack up to 8 shells per slot for 0.1s staggered salvos.",
+        f2Title: "4 Torch Styles & Bidirectional Fuses",
+        f2Desc: "Pull 0.5s, 1s, 2s, or 4s tabletop fuses to chain shells, Relay Nodes, and cross-layer Sync Detonators—or grab any placed fuse to toss and discard. Light shows live with 4 switchable torches and automatic board reset.",
+        f3Title: "Dual 3×5 Cabinets & Real-Room Launch",
+        f3Desc: "Flanked by left and right gravity-feed 3×5 cabinets holding 26 unique single-shot shells across Low, Mid, and High altitudes. Drop miniatures on the board, or place full-size tubes right on your real floor or table with gentle close-range sparks.",
+        f4Title: "Open-Sky MR & 360° VR Terrace",
+        f4Desc: "Open your ceiling plus your front wall, 3 walls, or all walls to a pure-black night sky with 5 starfield presets and 4 mountain horizons—or press VR on the slope to step onto a four-sided timber waterfront terrace and return with any click.",
         fuseRed: "Red Fuse · 0.5s Rapid Salvo",
         fuseAmber: "Amber Fuse · 1.0s Rhythmic Beat",
         fuseGreen: "Green Fuse · 2.0s Paced Build",
         fuseBlue: "Blue Fuse · 4.0s Long Transition",
+        metaHands: "Hand Tracking + Controllers",
+        metaThemes: "Walnut & Frost Navy Themes",
+        metaLangs: "8 Built-In Languages",
+        metaHide: "Hide Workbench on Ignite",
         supportTitle: "Support & Privacy",
         supportDesc: "Have questions, feedback, or want to see how your room geometry and saved layouts stay strictly on-device? Contact us anytime or review our privacy policy.",
         btnEmail: "Contact Support",
@@ -429,23 +508,27 @@
         navPrivacy: "隱私權政策",
         badge: "手感 DIY 混合實境煙火沙盒 · Meta Quest 3 / 3S",
         heroTitle: "親手排陣拉線，<br />點亮整片開窗夜空。",
-        heroDesc: "把客廳變成專屬手感煙火工坊。在符合人體工學的腰際微縮工作檯上擺放煙火、牽起四色實體引線，拿起火把親自點火，看牆外天空即時綻放你的專屬煙火秀。",
+        heroDesc: "把客廳變成專屬手感煙火工坊。在符合人體工學的微縮工作檯上編排 26 款煙火花型、牽起四色雙向實體引線、拿起火把親自點火，或一鍵踏上 360° VR 水岸觀景台近距欣賞整場大秀。",
         ctaExplore: "探索亮點",
         ctaSupport: "支援與隱私",
         featuresTitle: "專為手感而生的 MR 玩具箱",
-        featuresSub: "告別繁瑣抽象按鈕與抬頭彎腰疲勞——無論坐姿或站姿，都能以最直覺的實體道具編排整場煙火大秀。",
+        featuresSub: "以手勢追蹤為優先並完整支援 Touch Plus 手把與真實手部遮罩——無論坐姿或站姿，都能輕鬆編排專屬煙火秀。",
         f1Title: "微縮工作檯 × 近中遠三層沙盤",
-        f1Desc: "工作檯可精準貼齊真實桌面或於胸腹前輕鬆操作，前後拖曳即可切換近、中、遠三層距離沙盤，低頭排陣、抬眼即在舒適仰角直擊牆外高空綻放。",
-        f2Title: "實體火把 × 4 條獨立定時引線",
-        f2Desc: "直接抓握 0.5s、1s、2s、4s 四種貼盤導火索連續串接，搭配中繼點與跨層同步引爆裝置，隨時持火把補點引燃，施放結束自動復位待命。",
-        f3Title: "5×5 平面煙火櫃 × 客廳實景直放",
-        f3Desc: "可自由移動轉向的 5×5 煙火櫃分頁收納低、中、高空花型；除了放入微縮沙盤，也能直接擺在真實客廳桌面或地板現場點燃，升空自動開啟天窗。",
-        f4Title: "日／昏／夜切換與點火自動入夜",
-        f4Desc: "自由切換白天、黃昏與純黑夜空，或開啟點火平滑入夜模式，在純淨多層次遠景天際線上呈現 24 款精緻煙火花型。",
+        f1Desc: "胡桃木／夜藍雙主題工作檯可貼齊真實桌面或懸浮操作；支援近、中、遠三層距離沙盤切換，煙火罐於指尖精準微縮落盤，單格最多疊加 8 發打造 0.1 秒連發齊射。",
+        f2Title: "4 款實體火把 × 雙向引線與抓丟",
+        f2Desc: "抓拉 0.5s、1s、2s、4s 四種貼盤導火索串接中繼點與跨層同步引爆裝置，也能直接抓起盤上引線丟棄；4 款可切換火把隨時非阻塞補點，結束自動復位待命。",
+        f3Title: "雙側 3×5 自動補貨櫃 × 客廳實景直放",
+        f3Desc: "左右對稱 3×5 煙火櫃收納 26 款低、中、高空單發花型並自動滑槽補貨；除了放入微縮沙盤，也能直接擺在真實客廳桌面或地板現場點燃，柔光升空安全綻放。",
+        f4Title: "多牆純黑夜空 × 360° VR 觀景台",
+        f4Desc: "預設開啟天花板天窗並可切換前牆、三面牆或全部牆面開窗，搭配 5 階星空與 4 款遠山剪影；按下斜坡 VR 鈕即可瞬移至四面木質黃銅柵欄觀景台沉浸觀賞，任意點擊返回 MR。",
         fuseRed: "紅線 · 0.5 秒極速齊射",
         fuseAmber: "橘線 · 1.0 秒節奏連拍",
         fuseGreen: "綠線 · 2.0 秒中速鋪陳",
         fuseBlue: "藍線 · 4.0 秒長延遲轉場",
+        metaHands: "手勢追蹤＋手把完整相容",
+        metaThemes: "胡桃木／夜藍雙外觀",
+        metaLangs: "內建完整 8 語系",
+        metaHide: "支援點火自動隱藏沙盤",
         supportTitle: "支援與隱私權",
         supportDesc: "有任何問題、使用回饋，或想了解房間空間幾何與存檔如何僅於本機處理？歡迎隨時來信或查閱隱私權政策。",
         btnEmail: "聯繫支援",
@@ -476,4 +559,5 @@
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
+
 </html>
